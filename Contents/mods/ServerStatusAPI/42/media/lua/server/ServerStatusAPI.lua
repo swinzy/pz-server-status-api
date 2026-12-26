@@ -3,14 +3,12 @@
 if not isServer() then return end
 
 require "ServerStatusAPIJson"
+require "ServerStatusAPIOverrides"
 
 local Json = ServerStatusAPIJson
+local Overrides = ServerStatusAPIOverrides
 local MOD_ID = "ServerStatusAPI"
 local FORMAT_VERSION = 1
-
--- Credentials, never exported. The game's own list of public options still
--- holds WebhookAddress. The words also cover options added by later versions.
-local SECRET_WORDS = { "password", "token", "secret", "webhook" }
 
 local startedAt = getTimestampMs()
 
@@ -19,16 +17,8 @@ local function orNull(value)
     return value
 end
 
-local function isSecret(optionName)
-    local name = optionName:lower()
-    for _, word in ipairs(SECRET_WORDS) do
-        if name:find(word, 1, true) then return true end
-    end
-    return false
-end
-
-local function intervalSeconds(optionName)
-    return getSandboxOptions():getOptionByName(MOD_ID .. "." .. optionName):getValue()
+local function sandboxOption(name)
+    return getSandboxOptions():getOptionByName(MOD_ID .. "." .. name):getValue()
 end
 
 local function describePlayer(player)
@@ -118,13 +108,23 @@ local function describeMods()
     return Json.array(list)
 end
 
+local lastOverrides
+
 local function describeSettings()
     local options = getServerOptions()
+    local public = options:getPublicOptions()
+    local overrides = sandboxOption("SettingOverrides")
+    local actions, problems = Overrides.parse(overrides)
+    if overrides ~= lastOverrides then
+        lastOverrides = overrides
+        for _, problem in ipairs(problems) do
+            print("[ServerStatusAPI] setting overrides: " .. problem)
+        end
+    end
     local settings = {}
     for i = 0, options:getNumOptions() - 1 do
-        local option = options:getOptionByIndex(i):asConfigOption()
-        local name = option:getName()
-        if not isSecret(name) then
+        local name = options:getOptionByIndex(i):asConfigOption():getName()
+        if Overrides.isExported(name, public:contains(name), actions) then
             settings[name] = orNull(options:getOptionByName(name):getValue())
         end
     end
@@ -172,7 +172,7 @@ local files = {
 }
 
 local function update(file, now)
-    local interval = intervalSeconds(file.option)
+    local interval = sandboxOption(file.option)
     -- The second test keeps the files going if the system clock is set back.
     if file.lastWrite and now - file.lastWrite < interval * 1000 and now >= file.lastWrite then return end
     file.lastWrite = now

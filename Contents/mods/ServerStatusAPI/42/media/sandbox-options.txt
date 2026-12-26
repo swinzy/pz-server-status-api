@@ -19,3 +19,11 @@ option ServerStatusAPI.ServerIntervalSeconds
 	page = ServerStatusAPI,
 	translation = ServerStatusAPI_ServerIntervalSeconds,
 }
+
+option ServerStatusAPI.SettingOverrides
+{
+	type = string,
+	default = WebhookAddress=exclude,
+	page = ServerStatusAPI,
+	translation = ServerStatusAPI_SettingOverrides,
+}

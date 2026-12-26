@@ -12,7 +12,7 @@
 
 A Project Zomboid mod for dedicated servers. It writes the state of the server to JSON files, so your own website, bot or other program can show it: in-game time, weather, players, mods and settings.
 
-The mod does not open a network port, because the game gives mods no way to do that. It does not filter what it exports, except for passwords and other credentials: your program decides what to show, and can change that without a server restart.
+The mod does not open a network port, because the game gives mods no way to do that. It exports all it can, except for server settings that are not public, such as passwords: your program decides what to show, and can change that without a server restart.
 
 ## Output
 
@@ -60,12 +60,16 @@ A shortened `status.json`:
 
 ## Settings
 
-Two sandbox options, on the page "Server Status API", set how often each file is written. Changes apply without a restart.
+The sandbox options on the page "Server Status API" apply without a restart:
+
+- **Status update interval** and **Server info update interval**: how often each file is written.
+- **Setting overrides**: server settings to add to `server.json` or leave out, such as `WebhookAddress=exclude;Seed=exclude`. By default the mod exports the settings that the game lists as public, except `WebhookAddress`. [More](docs/format.md#which-settings-are-exported)
 
 ## Development
 
 ```bash
 luajit tests/json.lua
+luajit tests/overrides.lua
 python3 tests/test_examples.py
 ```
 

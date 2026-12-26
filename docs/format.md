@@ -91,5 +91,31 @@ in for mods on the server.
 | `mods` | Active mods: `id`, `name`, `version`, `workshopId`. The last two can be empty |
 | `settings` | The options of the server's `.ini` file by name |
 
-Options whose name contains `password`, `token`, `secret` or `webhook` are
-credentials and are left out. Sandbox options are not included.
+Sandbox options are not included.
+
+### Which settings are exported
+
+By default, the ones on the game's own list of public options, except
+`WebhookAddress`. In 42.23.0 this leaves out `Password`, `RCONPassword`,
+`RCONPort`, `DiscordToken`, the three Discord channel options and
+`WebhookAddress`.
+
+The sandbox option "Setting overrides" changes this. It holds entries of the
+form `Name=action`, separated by semicolons:
+
+```
+WebhookAddress=exclude;Seed=exclude;RCONPort=include
+```
+
+| Action | Meaning |
+|---|---|
+| `exclude` | Leave the setting out, although the game lists it as public |
+| `include` | Export the setting, although the game does not list it as public |
+
+- The default is `WebhookAddress=exclude`. Keep that entry when you add others:
+  the game lists the webhook address as public, but anyone who has it can post
+  to your channel.
+- Upper and lower case make no difference. If a name is there twice, the last
+  entry counts.
+- An entry without a valid action excludes the setting, and the server's log
+  says so. A misspelt name has no effect.
