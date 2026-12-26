@@ -47,6 +47,11 @@ class ExampleTest(unittest.TestCase):
         self.assertEqual(self.reader.public_status(), {
             "online": True, "players": {"list": [{"username": "a_b"}]}, "server": {"publicName": "N"}})
 
+    def test_weather_not_ready(self):
+        self.write(data={"players": PLAYERS, "weather": None})
+        self.configure(["weather.temperature"])
+        self.assertEqual(self.reader.public_status(), {"online": True, "weather": None})
+
     def test_offline(self):
         offline = {"online": False}
         self.assertEqual(self.reader.public_status(), offline)
@@ -93,6 +98,7 @@ class ExampleTest(unittest.TestCase):
             self.skipTest("discord.py is not installed")
         self.assertEqual(discord_bot.message_text({"online": True, "players": PLAYERS}),
                          "🟢 Server is online\nplayers.count: 1\nplayers.max: 8\nplayers.list: a\\_b · 1")
+        self.assertEqual(discord_bot.message_text({"online": True, "weather": None}), "🟢 Server is online\nweather: none")
         self.assertEqual(discord_bot.message_text({"online": False}), "🔴 Server is offline")
         discord_bot.StatusBot  # The class must at least load.
 

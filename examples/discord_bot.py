@@ -23,6 +23,8 @@ def lines(data, prefix=""):
             continue
         if isinstance(value, list):
             value = ", ".join(" · ".join(str(part) for part in entry.values()) for entry in value) or "none"
+        if value is None:
+            value = "none"
         yield f"{name}: {discord.utils.escape_markdown(str(value))}"
 
 

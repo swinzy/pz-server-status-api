@@ -50,6 +50,7 @@ of the server and of your program must agree if they run on different machines.
 | `time.year`, `.month`, `.day`, `.hour`, `.minute` | In-game date and time; month and day start at 1 |
 | `time.nightsSurvived` | Nights since the world began |
 | `time.worldAgeHours` | Game hours since 7:00 on the first day |
+| `weather` | null for about the first half minute after the server starts, until the game has worked out the weather |
 | `weather.season` | Name of the season, such as `Early Summer` |
 | `weather.temperature` | °C |
 | `weather.windKph` | km/h |

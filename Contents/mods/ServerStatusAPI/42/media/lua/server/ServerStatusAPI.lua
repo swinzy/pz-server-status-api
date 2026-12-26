@@ -78,6 +78,11 @@ end
 
 local function describeWeather()
     local climate = getClimateManager()
+    -- For some seconds after the start the game has no weather yet, and all
+    -- values are 0.
+    if climate:getTemperature() == 0 and climate:getHumidity() == 0 and climate:getWindspeedKph() == 0 then
+        return Json.null
+    end
     return {
         season = orNull(climate:getSeasonName()),
         temperature = climate:getTemperature(),
