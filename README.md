@@ -15,6 +15,20 @@ Survivors, we present: **Server Status API**, a Project Zomboid mod for dedicate
 
 The mod does not open a network port, because the game gives mods no way to do that. It exports all it can, except for server settings that are not public, such as passwords: your program decides what to show, and can change that without a server restart.
 
+## What is included
+
+| Part | What it does | Workshop mod |
+|---|---|---|
+| Mod | Writes the JSON files on the game server | ✅ |
+| [HTTP API](api/README.md) | Reads the files and offers the fields you choose over HTTP | ❌ |
+| [Website](api/README.md#website) | Shows what the API offers, in English, Chinese and Ukrainian | ❌ |
+| [Discord bot](examples/README.md) | Example that shows the status in a channel | ❌ |
+
+Subscribing on the Workshop gives you the mod only. Get the other parts from this repository and run them yourself, outside the game.
+
+> [!NOTE]
+> The API and the website in this repository are our own solution. The mod does not depend on them, and you are welcome to build your own system along the same lines.
+
 ## Output
 
 The files are in the server's data folder, `Zomboid/mod_storage/serverstatusapi/` by default:
@@ -48,12 +62,6 @@ A shortened `status.json`:
 
 > [!WARNING]
 > Do not put these files on the internet as they are. They include the position of every player.
-
-## HTTP API
-
-You do not have to read the files yourself. [api](api/README.md) is a small service that does, and offers what you choose to make public over HTTP. By default that is only whether the server is online and how many players there are. It can also serve the website in `web`: a road sign with the name of your server, under a sky that follows the in-game time and weather, and below it the players, rules and mods.
-
-[examples](examples/README.md) has a Discord bot that uses the API.
 
 ## Installing
 
