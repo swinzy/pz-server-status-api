@@ -1,0 +1,10 @@
+{
+    "folder": "/home/pzserver/Zomboid/mod_storage/serverstatusapi",
+    "host": "127.0.0.1",
+    "port": 8080,
+    "offline_after_seconds": null,
+    "show_status": ["players.count", "players.max"],
+    "show_server": [],
+    "web_folder": "../web",
+    "allowed_origin": null
+}

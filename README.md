@@ -48,9 +48,11 @@ A shortened `status.json`:
 > [!WARNING]
 > Do not put these files on the internet as they are. They include the position of every player.
 
-## Examples
+## HTTP API
 
-[examples](examples/README.md) has a website and a Discord bot in Python. By default they show only whether the server is online and how many players there are; a config file adds more.
+You do not have to read the files yourself. [api](api/README.md) is a small service that does, and offers what you choose to make public over HTTP. By default that is only whether the server is online and how many players there are. It can also serve the website in `web`.
+
+[examples](examples/README.md) has a Discord bot that uses the API.
 
 ## Installing
 
@@ -70,7 +72,8 @@ The sandbox options on the page "Server Status API" apply without a restart:
 ```bash
 luajit tests/json.lua
 luajit tests/overrides.lua
-python3 tests/test_examples.py
+python3 tests/test_api.py
+python3 tests/test_bot.py
 ```
 
 Mod ID: `ServerStatusAPI`. Licence: [MIT](LICENSE).

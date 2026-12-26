@@ -1,16 +1,13 @@
-"""Example Discord bot. Usage: DISCORD_TOKEN=... python3 discord_bot.py config.json
-
-Keeps one message in a channel up to date with the fields chosen in the
-config. It needs the permissions View Channel, Send Messages and Read Message
-History in that channel.
+"""Example Discord bot. It keeps one message in a channel up to date with what
+the HTTP API makes public. See README.md for the settings.
 """
 import asyncio
+import json
 import os
 import sys
+import urllib.request
 
 import discord
-
-from status_reader import StatusReader, load_config
 
 MESSAGE_LIMIT = 2000
 
@@ -29,23 +26,28 @@ def lines(data, prefix=""):
 
 
 def message_text(status):
-    data = dict(status)
-    title = "🟢 Server is online" if data.pop("online") else "🔴 Server is offline"
-    return "\n".join([title, *lines(data)])[:MESSAGE_LIMIT]
+    title = "🟢 Server is online" if status["online"] else "🔴 Server is offline"
+    return "\n".join([title, *lines(status["data"])])[:MESSAGE_LIMIT]
+
+
+def fetch_status(api_url):
+    with urllib.request.urlopen(f"{api_url}/api/v1/status", timeout=10) as response:
+        return json.load(response)
 
 
 class StatusBot(discord.Client):
-    def __init__(self, config_path):
+    def __init__(self, api_url, channel_id, update_seconds):
         super().__init__(intents=discord.Intents.default(), allowed_mentions=discord.AllowedMentions.none())
-        self.settings = load_config(config_path)["discord"]
-        self.reader = StatusReader(config_path)
+        self.api_url = api_url
+        self.channel_id = channel_id
+        self.update_seconds = update_seconds
 
     async def setup_hook(self):
         self.updates = asyncio.create_task(self.keep_updated())
 
     async def keep_updated(self):
         await self.wait_until_ready()
-        channel = await self.fetch_channel(self.settings["channel_id"])
+        channel = await self.fetch_channel(self.channel_id)
         message = None
         async for old in channel.history(limit=50):
             if old.author == self.user:
@@ -54,7 +56,7 @@ class StatusBot(discord.Client):
         shown = None
         while True:
             try:
-                text = message_text(await asyncio.to_thread(self.reader.public_status))
+                text = message_text(await asyncio.to_thread(fetch_status, self.api_url))
                 if message is None:
                     message = await channel.send(text)
                 elif text != shown:
@@ -64,10 +66,13 @@ class StatusBot(discord.Client):
                 message = None  # Someone deleted it: send a new one next time.
             except (discord.HTTPException, OSError, ValueError) as error:
                 print(f"Update failed: {error}", file=sys.stderr)
-            await asyncio.sleep(self.settings["update_seconds"])
+            await asyncio.sleep(self.update_seconds)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    StatusBot(sys.argv[1]).run(os.environ["DISCORD_TOKEN"])
+    bot = StatusBot(
+        os.environ.get("API_URL", "http://127.0.0.1:8080").rstrip("/"),
+        int(os.environ["DISCORD_CHANNEL_ID"]),
+        int(os.environ.get("UPDATE_SECONDS", "60")),
+    )
+    bot.run(os.environ["DISCORD_TOKEN"])

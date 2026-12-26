@@ -41,9 +41,9 @@ function show(data, prefix) {
 
 async function update() {
   try {
-    const response = await fetch("api/status");
+    const response = await fetch("api/v1/status");
     if (!response.ok) throw new Error(response.status);
-    const { online, ...data } = await response.json();
+    const { online, data } = await response.json();
     state.textContent = online ? "Server is online" : "Server is offline";
     fields.replaceChildren();
     show(data, "");

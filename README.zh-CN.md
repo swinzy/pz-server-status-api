@@ -48,9 +48,11 @@
 > [!WARNING]
 > 不要把这些文件原样放到互联网上，里面有每个玩家的坐标。
 
-## 示例
+## HTTP API
 
-[examples](examples/README.md)（英文）里有一个网站和一个 Discord 机器人，用 Python 编写。默认只显示服务器是否在线和玩家人数，可以在配置文件里添加更多内容。
+您不必自己读取文件。[api](api/README.md)（英文）是一个小服务，它负责读取文件，并通过 HTTP 提供您选择公开的内容。默认只公开服务器是否在线和玩家人数。它还可以托管 `web` 里的网站。
+
+[examples](examples/README.md)（英文）里有一个使用这个 API 的 Discord 机器人。
 
 ## 安装
 
@@ -70,7 +72,8 @@
 ```bash
 luajit tests/json.lua
 luajit tests/overrides.lua
-python3 tests/test_examples.py
+python3 tests/test_api.py
+python3 tests/test_bot.py
 ```
 
 模组 ID：`ServerStatusAPI`。许可证：[MIT](LICENSE)。
