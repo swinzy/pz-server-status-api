@@ -9,6 +9,10 @@
   <img src="preview.png" alt="Server Status API" width="240">
 </p>
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058"><img src="https://img.shields.io/badge/Steam_%E5%88%9B%E6%84%8F%E5%B7%A5%E5%9D%8A-%E8%AE%A2%E9%98%85-2a475e?style=for-the-badge" alt="Steam 创意工坊: 订阅"></a>
+</p>
+
 ## 把专用服务器的状态，显示在您自己的网站、机器人或其他程序里。
 
 各位幸存者，隆重推出：**Server Status API**，一个用于《僵尸毁灭工程》专用服务器的模组。它把服务器的状态写成 JSON 文件，任何程序都能读取：游戏内时间、天气、玩家、模组、设置和沙盒选项。
@@ -76,7 +80,7 @@
 ## 安装
 
 - 适用于 Build 42（42.23.0 或更新）的专用服务器。
-- 把模组加进服务器的 `Mods` 和 `WorkshopItems` 选项。
+- 在服务器的 `Mods` 选项里加入 `ServerStatusAPI`，在 `WorkshopItems` 里加入 `3863465058`。
 - 玩家也要装：缺少服务器上的任何一个模组，游戏都不让进服。它在玩家那边什么也不做。
 
 ## 设置
@@ -95,4 +99,10 @@ python3 tests/test_api.py
 python3 tests/test_bot.py
 ```
 
-模组 ID：`ServerStatusAPI`。许可证：[MIT](LICENSE)。
+许可证：[MIT](LICENSE)。
+
+---
+
+- [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058)
+- 创意工坊 ID：`3863465058`
+- 模组 ID：`ServerStatusAPI`

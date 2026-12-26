@@ -1,4 +1,5 @@
 version=1
+id=3863465058
 title=Server Status API
 description=[h1]Show your dedicated server's status on your own website, bot or other program.[/h1]
 description=Survivors, we present: [b]Server Status API[/b], a mod for dedicated servers. It writes the state of the server to JSON files that any program can read.

@@ -9,6 +9,10 @@
   <img src="preview.png" alt="Server Status API" width="240">
 </p>
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058"><img src="https://img.shields.io/badge/Steam_%D0%9C%D0%B0%D0%B9%D1%81%D1%82%D0%B5%D1%80%D0%BD%D1%8F-%D0%9F%D1%96%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8%D1%81%D1%8F-2a475e?style=for-the-badge" alt="Майстерня Steam: підписатися"></a>
+</p>
+
 ## Показуйте стан свого виділеного сервера на власному сайті, у боті чи іншій програмі.
 
 Уцілілі, представляємо: **Server Status API**, мод для виділених серверів Project Zomboid. Він записує стан сервера у файли JSON, які може прочитати будь-яка програма: ігровий час, погоду, гравців, моди, налаштування та параметри пісочниці.
@@ -76,7 +80,7 @@
 ## Встановлення
 
 - Для Build 42 (42.23.0 або новіша), виділені сервери.
-- Додайте мод до параметрів сервера `Mods` і `WorkshopItems`.
+- Додайте `ServerStatusAPI` до параметра сервера `Mods`, а `3863465058` — до `WorkshopItems`.
 - Гравцям мод теж потрібен: гра не пускає на сервер тих, у кого немає всіх його модів. У гравців він нічого не робить.
 
 ## Налаштування
@@ -95,4 +99,10 @@ python3 tests/test_api.py
 python3 tests/test_bot.py
 ```
 
-ID мода: `ServerStatusAPI`. Ліцензія: [MIT](LICENSE).
+Ліцензія: [MIT](LICENSE).
+
+---
+
+- [Майстерня Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058)
+- ID у Майстерні: `3863465058`
+- ID мода: `ServerStatusAPI`

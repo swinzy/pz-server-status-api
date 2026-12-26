@@ -9,6 +9,10 @@
   <img src="preview.png" alt="Server Status API" width="240">
 </p>
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058"><img src="https://img.shields.io/badge/Steam_Workshop-Subscribe-2a475e?style=for-the-badge" alt="Steam Workshop: Subscribe"></a>
+</p>
+
 ## Show your dedicated server's status on your own website, bot or other program.
 
 Survivors, we present: **Server Status API**, a Project Zomboid mod for dedicated servers. It writes the state of the server to JSON files that any program can read: in-game time, weather, players, mods, settings and sandbox options.
@@ -76,7 +80,7 @@ A shortened `status.json`:
 ## Installing
 
 - For Build 42 (42.23.0 or newer), dedicated servers.
-- Add the mod to the server's `Mods` and `WorkshopItems` options.
+- Add `ServerStatusAPI` to the server's `Mods` option and `3863465058` to `WorkshopItems`.
 - Players need the mod too: the game refuses to connect a player who does not have every mod of the server. It does nothing on their side.
 
 ## Settings
@@ -95,4 +99,10 @@ python3 tests/test_api.py
 python3 tests/test_bot.py
 ```
 
-Mod ID: `ServerStatusAPI`. Licence: [MIT](LICENSE).
+Licence: [MIT](LICENSE).
+
+---
+
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058)
+- Workshop ID: `3863465058`
+- Mod ID: `ServerStatusAPI`
