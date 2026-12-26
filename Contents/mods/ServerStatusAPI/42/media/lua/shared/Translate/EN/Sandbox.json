@@ -1,0 +1,7 @@
+{
+    "Sandbox_ServerStatusAPI": "Server Status API",
+    "Sandbox_ServerStatusAPI_StatusIntervalSeconds": "Status update interval (seconds)",
+    "Sandbox_ServerStatusAPI_StatusIntervalSeconds_tooltip": "How often status.json is written: time, weather and players.",
+    "Sandbox_ServerStatusAPI_ServerIntervalSeconds": "Server info update interval (seconds)",
+    "Sandbox_ServerStatusAPI_ServerIntervalSeconds_tooltip": "How often server.json is written: mods and settings."
+}

@@ -1,0 +1,200 @@
+-- Writes the state of a dedicated server to JSON files in the mod's storage
+-- folder. The format is described in docs/format.md.
+if not isServer() then return end
+
+require "ServerStatusAPIJson"
+
+local Json = ServerStatusAPIJson
+local MOD_ID = "ServerStatusAPI"
+local FORMAT_VERSION = 1
+
+-- Credentials, never exported. The game's own list of public options still
+-- holds WebhookAddress. The words also cover options added by later versions.
+local SECRET_WORDS = { "password", "token", "secret", "webhook" }
+
+local startedAt = getTimestampMs()
+
+local function orNull(value)
+    if value == nil then return Json.null end
+    return value
+end
+
+local function isSecret(optionName)
+    local name = optionName:lower()
+    for _, word in ipairs(SECRET_WORDS) do
+        if name:find(word, 1, true) then return true end
+    end
+    return false
+end
+
+local function intervalSeconds(optionName)
+    return getSandboxOptions():getOptionByName(MOD_ID .. "." .. optionName):getValue()
+end
+
+local function describePlayer(player)
+    local descriptor = player:getDescriptor()
+    local role = player:getRole()
+    local faction = Faction.getPlayerFaction(player)
+    local body = player:getBodyDamage()
+    return {
+        username = orNull(player:getUsername()),
+        displayName = orNull(player:getDisplayName()),
+        onlineId = player:getOnlineID(),
+        role = orNull(role and role:getName()),
+        faction = orNull(faction and faction:getName()),
+        ping = player:getPing(),
+        forename = orNull(descriptor and descriptor:getForename()),
+        surname = orNull(descriptor and descriptor:getSurname()),
+        female = player:isFemale(),
+        x = player:getX(),
+        y = player:getY(),
+        z = player:getZ(),
+        hoursSurvived = player:getHoursSurvived(),
+        zombieKills = player:getZombieKills(),
+        health = body:getOverallBodyHealth(),
+        infected = body:IsInfected(),
+        dead = player:isDead(),
+        asleep = player:isAsleep(),
+        inVehicle = player:getVehicle() ~= nil,
+        godMode = player:isGodMod(),
+        invisible = player:isInvisible(),
+    }
+end
+
+local function describePlayers()
+    local online = getOnlinePlayers()
+    local list = {}
+    for i = 0, online:size() - 1 do
+        list[#list + 1] = describePlayer(online:get(i))
+    end
+    return {
+        count = #list,
+        max = getServerOptions():getOptionByName("MaxPlayers"):getValue(),
+        list = Json.array(list),
+    }
+end
+
+local function describeTime()
+    local time = getGameTime()
+    return {
+        year = time:getYear(),
+        month = time:getMonth() + 1,
+        day = time:getDay() + 1,
+        hour = time:getHour(),
+        minute = time:getMinutes(),
+        nightsSurvived = time:getNightsSurvived(),
+        worldAgeHours = time:getWorldAgeHours(),
+    }
+end
+
+local function describeWeather()
+    local climate = getClimateManager()
+    return {
+        season = orNull(climate:getSeasonName()),
+        temperature = climate:getTemperature(),
+        humidity = climate:getHumidity(),
+        windKph = climate:getWindspeedKph(),
+        clouds = climate:getCloudIntensity(),
+        fog = climate:getFogIntensity(),
+        raining = climate:isRaining(),
+        rain = climate:getRainIntensity(),
+        snowing = climate:isSnowing(),
+        snow = climate:getSnowIntensity(),
+    }
+end
+
+local function describeMods()
+    local ids = getActivatedMods()
+    local list = {}
+    for i = 0, ids:size() - 1 do
+        local id = ids:get(i)
+        local info = getModInfoByID(id)
+        list[#list + 1] = {
+            id = id,
+            name = orNull(info and info:getName()),
+            version = orNull(info and info:getModVersion()),
+            workshopId = orNull(info and info:getWorkshopID()),
+        }
+    end
+    return Json.array(list)
+end
+
+local function describeSettings()
+    local options = getServerOptions()
+    local settings = {}
+    for i = 0, options:getNumOptions() - 1 do
+        local option = options:getOptionByIndex(i):asConfigOption()
+        local name = option:getName()
+        if not isSecret(name) then
+            settings[name] = orNull(options:getOptionByName(name):getValue())
+        end
+    end
+    return settings
+end
+
+local function describeStatus()
+    return {
+        time = describeTime(),
+        weather = describeWeather(),
+        players = describePlayers(),
+    }
+end
+
+local function describeServer()
+    return {
+        name = getServerName(),
+        publicName = getServerOptions():getOptionByName("PublicName"):getValue(),
+        gameVersion = getGameVersion(),
+        startedAt = startedAt,
+        mods = describeMods(),
+        settings = describeSettings(),
+    }
+end
+
+local function write(name, interval, content)
+    local now = getTimestampMs()
+    -- The game cannot replace a file in one step, so a reader may see part of
+    -- one version and part of the next. "begin" comes first and "end" last:
+    -- if they differ, the file was read while it was being written.
+    local text = '{"begin":' .. Json.encode(now)
+        .. ',"formatVersion":' .. Json.encode(FORMAT_VERSION)
+        .. ',"intervalSeconds":' .. Json.encode(interval)
+        .. ',"data":' .. Json.encode(content)
+        .. ',"end":' .. Json.encode(now) .. "}"
+    local writer = getModStorage():writer(name)
+    if not writer then error("cannot open " .. name) end
+    writer:write(text)
+    writer:close()
+end
+
+local files = {
+    { name = "status.json", option = "StatusIntervalSeconds", describe = describeStatus },
+    { name = "server.json", option = "ServerIntervalSeconds", describe = describeServer },
+}
+
+local function update(file, now)
+    local interval = intervalSeconds(file.option)
+    -- The second test keeps the files going if the system clock is set back.
+    if file.lastWrite and now - file.lastWrite < interval * 1000 and now >= file.lastWrite then return end
+    file.lastWrite = now
+    write(file.name, interval, file.describe())
+end
+
+-- Runs about 10 times a second, also while the game is paused because nobody
+-- is online.
+local function onTick()
+    local now = getTimestampMs()
+    for _, file in ipairs(files) do
+        local ok, problem = pcall(update, file, now)
+        problem = not ok and tostring(problem) or nil
+        if problem and problem ~= file.problem then
+            print("[ServerStatusAPI] " .. file.name .. ": " .. problem)
+        end
+        file.problem = problem
+    end
+end
+
+Events.OnServerStarted.Add(function()
+    Events.OnTickEvenPaused.Add(onTick)
+    print("[ServerStatusAPI] writing status.json and server.json")
+end)

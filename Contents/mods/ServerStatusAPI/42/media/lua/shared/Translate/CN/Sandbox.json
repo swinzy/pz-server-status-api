@@ -1,0 +1,7 @@
+{
+    "Sandbox_ServerStatusAPI": "服务器状态 API",
+    "Sandbox_ServerStatusAPI_StatusIntervalSeconds": "状态更新间隔（秒）",
+    "Sandbox_ServerStatusAPI_StatusIntervalSeconds_tooltip": "每隔多久写一次 status.json：时间、天气和玩家。",
+    "Sandbox_ServerStatusAPI_ServerIntervalSeconds": "服务器信息更新间隔（秒）",
+    "Sandbox_ServerStatusAPI_ServerIntervalSeconds_tooltip": "每隔多久写一次 server.json：模组和设置。"
+}

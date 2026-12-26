@@ -1,0 +1,95 @@
+# File format
+
+The mod writes two files on the server, in the server's data folder (`Zomboid`
+in the home folder of the account that runs the server, or the folder given
+with `-cachedir`):
+
+```
+mod_storage/serverstatusapi/status.json   time, weather, players (every 5 seconds)
+mod_storage/serverstatusapi/server.json   mods, settings (every 60 seconds)
+```
+
+The intervals are sandbox options of the server, on the page "Server Status
+API". A change applies without a restart.
+
+**Do not put these files on the internet as they are.** They hold everything
+the mod knows, such as the position of every player and the world's seed. Let
+your own program read them and pass on only what you want to show.
+
+## Reading the files safely
+
+Both files have the same outer object:
+
+| Field | Meaning |
+|---|---|
+| `begin` | When the file was written: Unix time in milliseconds. The first field |
+| `formatVersion` | `1`. Goes up when a field is removed or changes its meaning. New fields can appear without a new version |
+| `intervalSeconds` | The update interval in use |
+| `data` | The content, see below |
+| `end` | The same number as `begin`. The last field |
+
+The game offers no way to replace a file in one step. A program that reads
+while the server writes can get an empty file, half a file, or, rarely, the
+start of one version with the end of another, which can still be valid JSON.
+So, on each read:
+
+1. If the file is empty, is not valid JSON, or `begin` and `end` differ, read
+   it again after a moment (100 ms), and keep the last good data until then.
+2. If `begin` is too long ago, the server is offline. The server cannot write
+   "offline" itself when it crashes. How long is up to your program: a good
+   start is 30 seconds, and at least 3 times `intervalSeconds`. Longer means
+   fewer false alarms when the server is briefly busy.
+
+The files stay after the server stops, with the last known state. The clocks
+of the server and of your program must agree if they run on different machines.
+
+## `status.json`
+
+| Field | Meaning |
+|---|---|
+| `time.year`, `.month`, `.day`, `.hour`, `.minute` | In-game date and time; month and day start at 1 |
+| `time.nightsSurvived` | Nights since the world began |
+| `time.worldAgeHours` | Age of the world in game hours |
+| `weather.season` | Name of the season, such as `Early Summer` |
+| `weather.temperature` | °C |
+| `weather.windKph` | km/h |
+| `weather.humidity`, `.clouds`, `.fog`, `.rain`, `.snow` | 0 to 1 |
+| `weather.raining`, `.snowing` | true or false |
+| `players.count`, `.max` | Players online, and the most allowed |
+| `players.list` | One object for each player online |
+
+With `PauseEmpty` on, in-game time stands still while nobody is online. The
+files are still written.
+
+Each player:
+
+| Field | Meaning |
+|---|---|
+| `username`, `displayName` | Account name, and the name shown in the game |
+| `onlineId` | Number of the player in this session |
+| `role` | Role on the server, such as `user` or `admin` |
+| `faction` | Name of the faction, or null |
+| `ping` | Milliseconds |
+| `forename`, `surname`, `female` | The character |
+| `x`, `y`, `z` | Position |
+| `hoursSurvived`, `zombieKills` | Of this character |
+| `health` | 0 to 100 |
+| `infected`, `dead`, `asleep`, `inVehicle` | true or false |
+| `godMode`, `invisible` | true or false |
+
+There is no SteamID: the game hands it to mods as a floating point number,
+which changes its last digits.
+
+## `server.json`
+
+| Field | Meaning |
+|---|---|
+| `name` | Name of the server's settings files (`-servername`) |
+| `publicName` | Name in the server list |
+| `gameVersion` | Such as `42.23.0` |
+| `startedAt` | When the server started: Unix time in milliseconds |
+| `mods` | Active mods: `id`, `name`, `version`, `workshopId`. The last two can be empty |
+| `settings` | The options of the server's `.ini` file by name |
+
+Options whose name contains `password`, `token`, `secret` or `webhook` are
+credentials and are left out. Sandbox options are not included.

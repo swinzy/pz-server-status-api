@@ -1,0 +1,21 @@
+VERSION = 1,
+
+option ServerStatusAPI.StatusIntervalSeconds
+{
+	type = integer,
+	min = 1,
+	max = 3600,
+	default = 5,
+	page = ServerStatusAPI,
+	translation = ServerStatusAPI_StatusIntervalSeconds,
+}
+
+option ServerStatusAPI.ServerIntervalSeconds
+{
+	type = integer,
+	min = 1,
+	max = 86400,
+	default = 60,
+	page = ServerStatusAPI,
+	translation = ServerStatusAPI_ServerIntervalSeconds,
+}
