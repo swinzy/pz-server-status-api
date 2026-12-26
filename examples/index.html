@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server status</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { max-width: 32rem; margin: 4rem auto; padding: 0 1rem; }
+  dt { opacity: .7; margin-top: 1rem; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<h1 id="state">Loading…</h1>
+<dl id="fields"></dl>
+<script>
+const state = document.getElementById("state");
+const fields = document.getElementById("fields");
+
+function addField(name, value) {
+  const term = document.createElement("dt");
+  const detail = document.createElement("dd");
+  term.textContent = name;
+  detail.textContent = value;
+  fields.append(term, detail);
+}
+
+function show(data, prefix) {
+  for (const [key, value] of Object.entries(data)) {
+    const name = prefix + key;
+    if (Array.isArray(value)) {
+      addField(name, value.map(entry => Object.values(entry).join(" · ")).join(", ") || "none");
+    } else if (value !== null && typeof value === "object") {
+      show(value, name + ".");
+    } else {
+      addField(name, value ?? "none");
+    }
+  }
+}
+
+async function update() {
+  try {
+    const response = await fetch("api/status");
+    if (!response.ok) throw new Error(response.status);
+    const { online, ...data } = await response.json();
+    state.textContent = online ? "Server is online" : "Server is offline";
+    fields.replaceChildren();
+    show(data, "");
+  } catch {
+    state.textContent = "Status is not available";
+    fields.replaceChildren();
+  }
+}
+
+update();
+setInterval(update, 10000);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+    "folder": "/home/pzserver/Zomboid/mod_storage/serverstatusapi",
+    "offline_after_seconds": null,
+    "show": ["players.count", "players.max"],
+    "web": { "host": "127.0.0.1", "port": 8080 },
+    "discord": { "channel_id": 0, "update_seconds": 60 }
+}
