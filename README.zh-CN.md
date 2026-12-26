@@ -1,0 +1,72 @@
+# Server Status API
+
+<p align="center">
+  <a href="README.md">English</a>
+</p>
+
+<p align="center">
+  <img src="preview.png" alt="Server Status API" width="240">
+</p>
+
+<h3 align="center">各位幸存者，隆重推出：Server Status API</h3>
+
+一个用于《僵尸毁灭工程》专用服务器的模组。它把服务器的状态写成 JSON 文件，供您自己的网站、机器人或其他程序展示：游戏内时间、天气、玩家、模组和设置。
+
+模组不会开放网络端口，因为游戏没有给模组提供这种能力。除了密码等凭据，它不会过滤导出的内容：展示什么由您的程序决定，想改也不用重启服务器。
+
+## 输出
+
+文件在服务器的数据文件夹里，默认是 `Zomboid/mod_storage/serverstatusapi/`：
+
+- `status.json`：时间、天气和玩家，每 5 秒更新
+- `server.json`：模组和设置，每 60 秒更新
+
+`status.json` 的内容（有删减）：
+
+```json
+{
+  "begin": 1798263540030,
+  "formatVersion": 1,
+  "intervalSeconds": 5,
+  "data": {
+    "players": {
+      "count": 1,
+      "max": 32,
+      "list": [
+        { "username": "survivor", "role": "user", "x": 10000.5, "y": 10000.5, "z": 0, "zombieKills": 12 }
+      ]
+    },
+    "time": { "year": 1993, "month": 7, "day": 9, "hour": 9, "minute": 9 },
+    "weather": { "season": "Early Summer", "temperature": 18.114, "raining": false }
+  },
+  "end": 1798263540030
+}
+```
+
+[文件格式](docs/format.md)（英文）列出了所有字段，并说明怎样安全地读取文件，以及怎样判断服务器已离线。
+
+> [!WARNING]
+> 不要把这些文件原样放到互联网上，里面有每个玩家的坐标。
+
+## 示例
+
+[examples](examples/README.md)（英文）里有一个网站和一个 Discord 机器人，用 Python 编写。默认只显示服务器是否在线和玩家人数，可以在配置文件里添加更多内容。
+
+## 安装
+
+- 适用于 Build 42（42.23.0 或更新）的专用服务器。
+- 把模组加进服务器的 `Mods` 和 `WorkshopItems` 选项。
+- 玩家也要装：缺少服务器上的任何一个模组，游戏都不让进服。它在玩家那边什么也不做。
+
+## 设置
+
+沙盒选项的“服务器状态 API”页面有两个选项，分别设置两个文件的更新间隔。修改后无需重启即可生效。
+
+## 开发
+
+```bash
+luajit tests/json.lua
+python3 tests/test_examples.py
+```
+
+模组 ID：`ServerStatusAPI`。许可证：[MIT](LICENSE)。

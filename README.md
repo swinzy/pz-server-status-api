@@ -1,35 +1,72 @@
 # Server Status API
 
-A Project Zomboid (Build 42.23.0 or newer) mod for dedicated servers. It writes
-the state of the server to JSON files, so your own website, bot or other
-program can show it: in-game time, weather, players, mods and settings.
+<p align="center">
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-The mod does not open a network port, because the game gives mods no way to do
-that. It exports everything except passwords and other credentials; your
-program decides what to show.
+<p align="center">
+  <img src="preview.png" alt="Server Status API" width="240">
+</p>
 
-- [File format](docs/format.md): where the files are, every field, and how to
-  read them safely
-- [Examples](examples/README.md): a website and a Discord bot
+<h3 align="center">Survivors, we present: Server Status API</h3>
 
-**Do not put the files on the internet as they are.** They include the position
-of every player.
+A Project Zomboid mod for dedicated servers. It writes the state of the server to JSON files, so your own website, bot or other program can show it: in-game time, weather, players, mods and settings.
+
+The mod does not open a network port, because the game gives mods no way to do that. It does not filter what it exports, except for passwords and other credentials: your program decides what to show, and can change that without a server restart.
+
+## Output
+
+The files are in the server's data folder, `Zomboid/mod_storage/serverstatusapi/` by default:
+
+- `status.json`: time, weather and players, every 5 seconds
+- `server.json`: mods and settings, every 60 seconds
+
+A shortened `status.json`:
+
+```json
+{
+  "begin": 1798263540030,
+  "formatVersion": 1,
+  "intervalSeconds": 5,
+  "data": {
+    "players": {
+      "count": 1,
+      "max": 32,
+      "list": [
+        { "username": "survivor", "role": "user", "x": 10000.5, "y": 10000.5, "z": 0, "zombieKills": 12 }
+      ]
+    },
+    "time": { "year": 1993, "month": 7, "day": 9, "hour": 9, "minute": 9 },
+    "weather": { "season": "Early Summer", "temperature": 18.114, "raining": false }
+  },
+  "end": 1798263540030
+}
+```
+
+[File format](docs/format.md) lists every field and explains how to read the files safely and how to tell that the server is offline.
+
+> [!WARNING]
+> Do not put these files on the internet as they are. They include the position of every player.
+
+## Examples
+
+[examples](examples/README.md) has a website and a Discord bot in Python. By default they show only whether the server is online and how many players there are; a config file adds more.
 
 ## Installing
 
-Add the mod to the server's `Mods` and `WorkshopItems` options. Players need the
-mod too: the game refuses to connect a player who does not have every mod of the
-server, although this one does nothing on their side.
+- For Build 42 (42.23.0 or newer), dedicated servers.
+- Add the mod to the server's `Mods` and `WorkshopItems` options.
+- Players need the mod too: the game refuses to connect a player who does not have every mod of the server. It does nothing on their side.
 
 ## Settings
 
-Two sandbox options set how often the files are written: 5 seconds for the
-status and 60 seconds for the mods and settings by default. Changes apply
-without a restart.
+Two sandbox options, on the page "Server Status API", set how often each file is written. Changes apply without a restart.
 
-## Tests
+## Development
 
 ```bash
 luajit tests/json.lua
 python3 tests/test_examples.py
 ```
+
+Mod ID: `ServerStatusAPI`. Licence: [MIT](LICENSE).
