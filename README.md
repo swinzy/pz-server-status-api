@@ -50,7 +50,7 @@ A shortened `status.json`:
 
 ## HTTP API
 
-You do not have to read the files yourself. [api](api/README.md) is a small service that does, and offers what you choose to make public over HTTP. By default that is only whether the server is online and how many players there are. It can also serve the website in `web`.
+You do not have to read the files yourself. [api](api/README.md) is a small service that does, and offers what you choose to make public over HTTP. By default that is only whether the server is online and how many players there are. It can also serve the website in `web`: a road sign with the name of your server, under a sky that follows the in-game time and weather, and below it the players, rules and mods.
 
 [examples](examples/README.md) has a Discord bot that uses the API.
 

@@ -60,6 +60,24 @@ of a group makes everything in it public, also fields that later versions add:
 **`players` or `players.list` makes the position of every player public.** Name
 the fields you want instead, as above.
 
+## Website
+
+The website in `web` shows whatever the API makes public, in English or Chinese,
+and leaves out the rest. To fill all of it:
+
+```json
+"show_status": ["time", "weather", "players.count", "players.max", "players.list.displayName",
+                "players.list.hoursSurvived", "players.list.zombieKills", "players.list.asleep",
+                "players.list.dead", "players.list.inVehicle"],
+"show_server": ["publicName", "mods", "settings", "sandbox"]
+```
+
+It is plain HTML, CSS and JavaScript without a build step. Its texts are in
+`web/texts.js`. To host it somewhere else, put the address of the API into the
+`api-url` tag of `web/index.html`, and set `allowed_origin`.
+
+The font is Overpass by Red Hat, under the [SIL Open Font License](../web/fonts/LICENSE.md).
+
 ## Endpoints
 
 | Path | Content |
