@@ -15,6 +15,12 @@ program decides what to show.
 **Do not put the files on the internet as they are.** They include the position
 of every player.
 
+## Installing
+
+Add the mod to the server's `Mods` and `WorkshopItems` options. Players need the
+mod too: the game refuses to connect a player who does not have every mod of the
+server, although this one does nothing on their side.
+
 ## Settings
 
 Two sandbox options set how often the files are written: 5 seconds for the
