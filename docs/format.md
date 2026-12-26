@@ -49,7 +49,7 @@ of the server and of your program must agree if they run on different machines.
 |---|---|
 | `time.year`, `.month`, `.day`, `.hour`, `.minute` | In-game date and time; month and day start at 1 |
 | `time.nightsSurvived` | Nights since the world began |
-| `time.worldAgeHours` | Age of the world in game hours |
+| `time.worldAgeHours` | Game hours since 7:00 on the first day |
 | `weather.season` | Name of the season, such as `Early Summer` |
 | `weather.temperature` | °C |
 | `weather.windKph` | km/h |
@@ -69,7 +69,6 @@ Each player:
 | `onlineId` | Number of the player in this session |
 | `role` | Role on the server, such as `user` or `admin` |
 | `faction` | Name of the faction, or null |
-| `ping` | Milliseconds |
 | `forename`, `surname`, `female` | The character |
 | `x`, `y`, `z` | Position |
 | `hoursSurvived`, `zombieKills` | Of this character |
@@ -78,7 +77,8 @@ Each player:
 | `godMode`, `invisible` | true or false |
 
 There is no SteamID: the game hands it to mods as a floating point number,
-which changes its last digits.
+which changes its last digits. There is no ping either: the game never fills it
+in for mods on the server.
 
 ## `server.json`
 

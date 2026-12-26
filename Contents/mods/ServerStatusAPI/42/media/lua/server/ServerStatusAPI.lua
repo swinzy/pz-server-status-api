@@ -42,7 +42,6 @@ local function describePlayer(player)
         onlineId = player:getOnlineID(),
         role = orNull(role and role:getName()),
         faction = orNull(faction and faction:getName()),
-        ping = player:getPing(),
         forename = orNull(descriptor and descriptor:getForename()),
         surname = orNull(descriptor and descriptor:getSurname()),
         female = player:isFemale(),
