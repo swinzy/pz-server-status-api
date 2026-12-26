@@ -110,9 +110,7 @@ end
 
 local lastOverrides
 
-local function describeSettings()
-    local options = getServerOptions()
-    local public = options:getPublicOptions()
+local function readOverrides()
     local overrides = sandboxOption("SettingOverrides")
     local actions, problems = Overrides.parse(overrides)
     if overrides ~= lastOverrides then
@@ -121,6 +119,12 @@ local function describeSettings()
             print("[ServerStatusAPI] setting overrides: " .. problem)
         end
     end
+    return actions
+end
+
+local function describeSettings(actions)
+    local options = getServerOptions()
+    local public = options:getPublicOptions()
     local settings = {}
     for i = 0, options:getNumOptions() - 1 do
         local name = options:getOptionByIndex(i):asConfigOption():getName()
@@ -129,6 +133,19 @@ local function describeSettings()
         end
     end
     return settings
+end
+
+-- Includes the options of other mods.
+local function describeSandbox(actions)
+    local options = getSandboxOptions()
+    local sandbox = {}
+    for i = 0, options:getNumOptions() - 1 do
+        local name = options:getOptionByIndex(i):asConfigOption():getName()
+        if Overrides.isExported("Sandbox." .. name, true, actions) then
+            sandbox[name] = orNull(options:getOptionByName(name):getValue())
+        end
+    end
+    return sandbox
 end
 
 local function describeStatus()
@@ -140,13 +157,15 @@ local function describeStatus()
 end
 
 local function describeServer()
+    local actions = readOverrides()
     return {
         name = getServerName(),
         publicName = getServerOptions():getOptionByName("PublicName"):getValue(),
         gameVersion = getGameVersion(),
         startedAt = startedAt,
         mods = describeMods(),
-        settings = describeSettings(),
+        settings = describeSettings(actions),
+        sandbox = describeSandbox(actions),
     }
 end
 

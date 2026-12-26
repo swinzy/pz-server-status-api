@@ -10,7 +10,7 @@
 
 <h3 align="center">Survivors, we present: Server Status API</h3>
 
-A Project Zomboid mod for dedicated servers. It writes the state of the server to JSON files, so your own website, bot or other program can show it: in-game time, weather, players, mods and settings.
+A Project Zomboid mod for dedicated servers. It writes the state of the server to JSON files, so your own website, bot or other program can show it: in-game time, weather, players, mods, settings and sandbox options.
 
 The mod does not open a network port, because the game gives mods no way to do that. It exports all it can, except for server settings that are not public, such as passwords: your program decides what to show, and can change that without a server restart.
 
@@ -19,7 +19,7 @@ The mod does not open a network port, because the game gives mods no way to do t
 The files are in the server's data folder, `Zomboid/mod_storage/serverstatusapi/` by default:
 
 - `status.json`: time, weather and players, every 5 seconds
-- `server.json`: mods and settings, every 60 seconds
+- `server.json`: mods, settings and sandbox options, every 60 seconds
 
 A shortened `status.json`:
 
@@ -63,7 +63,7 @@ A shortened `status.json`:
 The sandbox options on the page "Server Status API" apply without a restart:
 
 - **Status update interval** and **Server info update interval**: how often each file is written.
-- **Setting overrides**: server settings to add to `server.json` or leave out, such as `WebhookAddress=exclude;Seed=exclude`. By default the mod exports the settings that the game lists as public, except `WebhookAddress`. [More](docs/format.md#which-settings-are-exported)
+- **Setting overrides**: server settings to add to `server.json` or leave out, such as `WebhookAddress=exclude;Seed=exclude`. By default the mod exports all sandbox options, also those of other mods, and the settings that the game lists as public, except `WebhookAddress`. [More](docs/format.md#which-settings-are-exported)
 
 ## Development
 

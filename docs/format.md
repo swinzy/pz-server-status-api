@@ -90,26 +90,32 @@ in for mods on the server.
 | `startedAt` | When the server started: Unix time in milliseconds |
 | `mods` | Active mods: `id`, `name`, `version`, `workshopId`. The last two can be empty |
 | `settings` | The options of the server's `.ini` file by name |
+| `sandbox` | The sandbox options by name, such as `Zombies` or `ZombieLore.Speed`, with those of other mods |
 
-Sandbox options are not included.
+Many sandbox options are numbers that stand for a choice. The comments in the
+server's `Server/<name>_SandboxVars.lua` list what each number means.
 
 ### Which settings are exported
 
-By default, the ones on the game's own list of public options, except
-`WebhookAddress`. In 42.23.0 this leaves out `Password`, `RCONPassword`,
+All sandbox options are, also those of other mods. A mod could keep something
+private there, so look through them once.
+
+Of the `.ini` options, the ones on the game's own list of public options are
+exported, except `WebhookAddress`. In 42.23.0 this leaves out `Password`, `RCONPassword`,
 `RCONPort`, `DiscordToken`, the three Discord channel options and
 `WebhookAddress`.
 
 The sandbox option "Setting overrides" changes this. It holds entries of the
-form `Name=action`, separated by semicolons:
+form `Name=action`, separated by semicolons. Names of sandbox options start with
+`Sandbox.`:
 
 ```
-WebhookAddress=exclude;Seed=exclude;RCONPort=include
+WebhookAddress=exclude;RCONPort=include;Sandbox.SomeMod.ApiKey=exclude
 ```
 
 | Action | Meaning |
 |---|---|
-| `exclude` | Leave the setting out, although the game lists it as public |
+| `exclude` | Leave the setting out |
 | `include` | Export the setting, although the game does not list it as public |
 
 - The default is `WebhookAddress=exclude`. Keep that entry when you add others:
@@ -117,5 +123,7 @@ WebhookAddress=exclude;Seed=exclude;RCONPort=include
   to your channel.
 - Upper and lower case make no difference. If a name is there twice, the last
   entry counts.
+- This option is exported too. To leave it out, add
+  `Sandbox.ServerStatusAPI.SettingOverrides=exclude`.
 - An entry without a valid action excludes the setting, and the server's log
   says so. A misspelt name has no effect.

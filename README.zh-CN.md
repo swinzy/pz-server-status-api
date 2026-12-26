@@ -10,7 +10,7 @@
 
 <h3 align="center">各位幸存者，隆重推出：Server Status API</h3>
 
-一个用于《僵尸毁灭工程》专用服务器的模组。它把服务器的状态写成 JSON 文件，供您自己的网站、机器人或其他程序展示：游戏内时间、天气、玩家、模组和设置。
+一个用于《僵尸毁灭工程》专用服务器的模组。它把服务器的状态写成 JSON 文件，供您自己的网站、机器人或其他程序展示：游戏内时间、天气、玩家、模组、设置和沙盒选项。
 
 模组不会开放网络端口，因为游戏没有给模组提供这种能力。除了密码等不公开的服务器设置，它会导出能导出的一切：展示什么由您的程序决定，想改也不用重启服务器。
 
@@ -19,7 +19,7 @@
 文件在服务器的数据文件夹里，默认是 `Zomboid/mod_storage/serverstatusapi/`：
 
 - `status.json`：时间、天气和玩家，每 5 秒更新
-- `server.json`：模组和设置，每 60 秒更新
+- `server.json`：模组、设置和沙盒选项，每 60 秒更新
 
 `status.json` 的内容（有删减）：
 
@@ -63,7 +63,7 @@
 沙盒选项的“服务器状态 API”页面有以下选项，修改后无需重启即可生效：
 
 - **状态更新间隔**和**服务器信息更新间隔**：分别设置两个文件多久写一次。
-- **设置项覆盖**：在 `server.json` 中加入或排除某些服务器设置，例如 `WebhookAddress=exclude;Seed=exclude`。默认导出游戏列为公开的设置，但不包括 `WebhookAddress`。[详细说明](docs/format.md#which-settings-are-exported)（英文）
+- **设置项覆盖**：在 `server.json` 中加入或排除某些服务器设置，例如 `WebhookAddress=exclude;Seed=exclude`。默认导出全部沙盒选项（包括其他模组的），以及游戏列为公开的设置，但不包括 `WebhookAddress`。[详细说明](docs/format.md#which-settings-are-exported)（英文）
 
 ## 开发
 

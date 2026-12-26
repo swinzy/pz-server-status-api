@@ -18,4 +18,7 @@ check("Hidden=include", "Hidden", false, true)
 check("Seed=exclude;Seed=include", "Seed", true, true)
 check("Seed=exlude", "Seed", true, false, 1)
 check("Seed", "Seed", true, false, 1)
+local own = "Sandbox.ServerStatusAPI.SettingOverrides"
+check("WebhookAddress=exclude", own, true, true)
+check("WebhookAddress=exclude;" .. own .. "=exclude", own, true, false)
 print("ok")

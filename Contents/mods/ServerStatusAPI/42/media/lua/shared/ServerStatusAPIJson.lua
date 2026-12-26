@@ -51,7 +51,11 @@ local function encodeNumber(number)
     if number == math.floor(number) then
         return string.format("%.0f", number)
     end
-    return string.format("%.3f", number)
+    -- Six decimals hide the noise of Java's floats (23.705 is stored as
+    -- 23.70499992). Small numbers get more, so that they do not become 0.
+    local small = number > -0.001 and number < 0.001
+    local text = string.format(small and "%.12f" or "%.6f", number)
+    return (text:gsub("0+$", ""):gsub("%.$", ""))
 end
 
 function ServerStatusAPIJson.encode(value)

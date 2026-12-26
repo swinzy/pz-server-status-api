@@ -3,7 +3,7 @@
     "Sandbox_ServerStatusAPI_StatusIntervalSeconds": "状态更新间隔（秒）",
     "Sandbox_ServerStatusAPI_StatusIntervalSeconds_tooltip": "每隔多久写一次 status.json：时间、天气和玩家。",
     "Sandbox_ServerStatusAPI_ServerIntervalSeconds": "服务器信息更新间隔（秒）",
-    "Sandbox_ServerStatusAPI_ServerIntervalSeconds_tooltip": "每隔多久写一次 server.json：模组和设置。",
+    "Sandbox_ServerStatusAPI_ServerIntervalSeconds_tooltip": "每隔多久写一次 server.json：模组、设置和沙盒选项。",
     "Sandbox_ServerStatusAPI_SettingOverrides": "设置项覆盖",
-    "Sandbox_ServerStatusAPI_SettingOverrides_tooltip": "在 server.json 中加入或排除某些服务器设置。例如：WebhookAddress=exclude;Seed=exclude"
+    "Sandbox_ServerStatusAPI_SettingOverrides_tooltip": "在 server.json 中加入或排除某些设置。例如：WebhookAddress=exclude;Sandbox.Zombies=exclude"
 }
