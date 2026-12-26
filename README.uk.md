@@ -29,6 +29,16 @@
 > [!NOTE]
 > API та сайт у цьому репозиторії — це наше власне рішення. Мод від них не залежить, і ви цілком можете створити власну систему за їхнім зразком.
 
+<table align="center">
+  <tr>
+    <td><img src="docs/images/website-day-uk.png" alt="Сайт удень" width="400"></td>
+    <td><img src="docs/images/website-rainy-night-uk.png" alt="Сайт дощової ночі" width="400"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Приклад сайту, не є частиною мода</td>
+  </tr>
+</table>
+
 ## Файли
 
 Файли лежать у теці даних сервера, типово `Zomboid/mod_storage/serverstatusapi/`:

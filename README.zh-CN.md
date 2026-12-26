@@ -29,6 +29,16 @@
 > [!NOTE]
 > 仓库里的 API 和网站是我们的解决方案，该模组不依赖这两项，您完全可以仿照我们的解决方案写自己的系统。
 
+<table align="center">
+  <tr>
+    <td><img src="docs/images/website-day-zh.png" alt="网站，白天" width="400"></td>
+    <td><img src="docs/images/website-rainy-night-zh.png" alt="网站，雨夜" width="400"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">网站示例，非模组内容</td>
+  </tr>
+</table>
+
 ## 输出
 
 文件在服务器的数据文件夹里，默认是 `Zomboid/mod_storage/serverstatusapi/`：

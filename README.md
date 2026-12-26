@@ -29,6 +29,16 @@ Subscribing on the Workshop gives you the mod only. Get the other parts from thi
 > [!NOTE]
 > The API and the website in this repository are our own solution. The mod does not depend on them, and you are welcome to build your own system along the same lines.
 
+<table align="center">
+  <tr>
+    <td><img src="docs/images/website-day-en.png" alt="Website by day" width="400"></td>
+    <td><img src="docs/images/website-rainy-night-en.png" alt="Website on a rainy night" width="400"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">Example of the website, not part of the mod</td>
+  </tr>
+</table>
+
 ## Output
 
 The files are in the server's data folder, `Zomboid/mod_storage/serverstatusapi/` by default:
