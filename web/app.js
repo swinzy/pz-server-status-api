@@ -240,10 +240,8 @@ function draw() {
   document.title = name;
   setText("name", name);
   setText("footer", texts.footer);
-  const languages = Object.keys(TEXTS);
-  const other = languages[(languages.indexOf(language) + 1) % languages.length];
-  setText("language", TEXTS[other].languageName);
-  byId("language").lang = TEXTS[other].locale;
+  byId("language").value = language;
+  byId("language").setAttribute("aria-label", texts.language);
 
   let state = texts.loading;
   if (failed) state = texts.unknown;
@@ -308,9 +306,14 @@ async function run() {
   setTimeout(run, STATUS_SECONDS * 1000);
 }
 
-byId("language").addEventListener("click", () => {
-  const languages = Object.keys(TEXTS);
-  language = languages[(languages.indexOf(language) + 1) % languages.length];
+for (const [tag, texts] of Object.entries(TEXTS)) {
+  const option = element("option", texts.languageName);
+  option.value = tag;
+  option.lang = texts.locale;
+  byId("language").append(option);
+}
+byId("language").addEventListener("change", event => {
+  language = event.target.value;
   try {
     localStorage.setItem("language", language);
   } catch {

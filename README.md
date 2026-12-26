@@ -1,16 +1,17 @@
 # Server Status API
 
 <p align="center">
-  <a href="README.zh-CN.md">简体中文</a>
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.uk.md">Українська</a>
 </p>
 
 <p align="center">
   <img src="preview.png" alt="Server Status API" width="240">
 </p>
 
-<h3 align="center">Survivors, we present: Server Status API</h3>
+## Show your dedicated server's status on your own website, bot or other program.
 
-A Project Zomboid mod for dedicated servers. It writes the state of the server to JSON files, so your own website, bot or other program can show it: in-game time, weather, players, mods, settings and sandbox options.
+Survivors, we present: **Server Status API**, a Project Zomboid mod for dedicated servers. It writes the state of the server to JSON files that any program can read: in-game time, weather, players, mods, settings and sandbox options.
 
 The mod does not open a network port, because the game gives mods no way to do that. It exports all it can, except for server settings that are not public, such as passwords: your program decides what to show, and can change that without a server restart.
 

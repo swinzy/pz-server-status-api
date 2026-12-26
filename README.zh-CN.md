@@ -1,16 +1,17 @@
-# Server Status API
+# 服务器状态 API | Server Status API
 
 <p align="center">
-  <a href="README.md">English</a>
+  <a href="README.md">English</a> ·
+  <a href="README.uk.md">Українська</a>
 </p>
 
 <p align="center">
   <img src="preview.png" alt="Server Status API" width="240">
 </p>
 
-<h3 align="center">各位幸存者，隆重推出：Server Status API</h3>
+## 把专用服务器的状态，显示在您自己的网站、机器人或其他程序里。
 
-一个用于《僵尸毁灭工程》专用服务器的模组。它把服务器的状态写成 JSON 文件，供您自己的网站、机器人或其他程序展示：游戏内时间、天气、玩家、模组、设置和沙盒选项。
+各位幸存者，隆重推出：**Server Status API**，一个用于《僵尸毁灭工程》专用服务器的模组。它把服务器的状态写成 JSON 文件，任何程序都能读取：游戏内时间、天气、玩家、模组、设置和沙盒选项。
 
 模组不会开放网络端口，因为游戏没有给模组提供这种能力。除了密码等不公开的服务器设置，它会导出能导出的一切：展示什么由您的程序决定，想改也不用重启服务器。
 

@@ -62,7 +62,8 @@ the fields you want instead, as above.
 
 ## Website
 
-The website in `web` shows whatever the API makes public, in English or Chinese,
+The website in `web` shows whatever the API makes public, in English, Chinese
+or Ukrainian,
 and leaves out the rest. To fill all of it:
 
 ```json
