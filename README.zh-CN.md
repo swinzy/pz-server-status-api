@@ -65,7 +65,7 @@
         { "username": "survivor", "role": "user", "x": 10000.5, "y": 10000.5, "z": 0, "zombieKills": 12 }
       ]
     },
-    "time": { "year": 1993, "month": 7, "day": 9, "hour": 9, "minute": 9 },
+    "time": { "year": 1993, "month": 7, "day": 9, "hour": 9, "minute": 9, "speed": 0.25 },
     "weather": { "season": "Early Summer", "temperature": 18.114, "raining": false }
   },
   "end": 1798263540030

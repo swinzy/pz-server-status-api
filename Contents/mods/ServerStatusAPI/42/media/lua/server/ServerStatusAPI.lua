@@ -63,6 +63,18 @@ local function describePlayers()
     }
 end
 
+-- How fast the clock runs compared to the server's Day Length. The mod Complete
+-- Fairness Time Machine changes it. That mod is optional, and can be loaded
+-- after this one, so it is looked up each time. Null without it: another mod
+-- could change the speed too, and this one would not know.
+local function clockSpeed()
+    local timeMachine = CompleteFairnessTimeMachine
+    if not timeMachine then return Json.null end
+    -- An error over there must not stop the whole file.
+    local ok, speed = pcall(timeMachine.getCurrentSpeed)
+    return ok and orNull(speed) or Json.null
+end
+
 local function describeTime()
     local time = getGameTime()
     return {
@@ -73,6 +85,7 @@ local function describeTime()
         minute = time:getMinutes(),
         nightsSurvived = time:getNightsSurvived(),
         worldAgeHours = time:getWorldAgeHours(),
+        speed = clockSpeed(),
     }
 end
 

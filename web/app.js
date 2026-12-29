@@ -122,6 +122,13 @@ function describeWeather(weather, texts) {
   return parts.join(texts.separator);
 }
 
+// Nothing at normal speed, nor while nobody is online, when the clock usually stands still.
+function describeSpeed(data, texts) {
+  const speed = data.time?.speed;
+  if (typeof speed !== "number" || speed === 1 || data.players?.count === 0) return "";
+  return texts.speed(Math.round(speed * 100));
+}
+
 function describeAge(since, texts) {
   const seconds = Math.max(0, (Date.now() - since) / 1000);
   const format = new Intl.RelativeTimeFormat(texts.locale);
@@ -258,6 +265,7 @@ function draw() {
   const plaque = {
     time: describeTime(data.time, texts),
     weather: describeWeather(data.weather, texts),
+    speed: describeSpeed(data, texts),
     nights: data.time?.nightsSurvived === undefined ? "" : texts.nights(data.time.nightsSurvived),
   };
   for (const [id, text] of Object.entries(plaque)) {

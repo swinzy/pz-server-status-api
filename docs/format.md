@@ -50,6 +50,7 @@ of the server and of your program must agree if they run on different machines.
 | `time.year`, `.month`, `.day`, `.hour`, `.minute` | In-game date and time; month and day start at 1 |
 | `time.nightsSurvived` | Nights since the world began |
 | `time.worldAgeHours` | Game hours since 7:00 on the first day |
+| `time.speed` | How fast the clock runs: 1 is the server's Day Length, 0.25 a quarter of that speed, null if unknown. See below. Since version 0.2.0 of the mod |
 | `weather` | null for about the first half minute after the server starts, until the game has worked out the weather |
 | `weather.season` | Name of the season, such as `Early Summer` |
 | `weather.temperature` | °C |
@@ -61,6 +62,15 @@ of the server and of your program must agree if they run on different machines.
 
 With `PauseEmpty` on, in-game time stands still while nobody is online. The
 files are still written.
+
+`time.speed` comes from the mod
+[Complete Fairness Time Machine](https://steamcommunity.com/sharedfiles/filedetails/?id=3865636190),
+which slows the clock down when few players are online:
+
+- It is null without that mod, or if that mod cannot give the speed.
+- It does not include the game's fast forward while everyone sleeps.
+- While nobody is online it is low, not 0, even if `PauseEmpty` has stopped the
+  clock.
 
 Each player:
 
