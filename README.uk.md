@@ -99,7 +99,7 @@ python3 tests/test_api.py
 python3 tests/test_bot.py
 ```
 
-Ліцензія: [MIT](LICENSE).
+Ліцензія: [MIT](LICENSE), крім логотипа, плаката та іконки мода: [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md).
 
 ---
 

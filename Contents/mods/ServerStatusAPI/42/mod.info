@@ -1,6 +1,7 @@
 name=Server Status API
 id=ServerStatusAPI
 description=Writes the state of a dedicated server to JSON files, for websites, bots and other programs.
+author=Stephen Zhang
 poster=poster.png
 icon=icon.png
 modversion=0.2.0

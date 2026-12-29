@@ -99,7 +99,7 @@ python3 tests/test_api.py
 python3 tests/test_bot.py
 ```
 
-许可证：[MIT](LICENSE)。
+许可证：[MIT](LICENSE)，模组的 logo、海报和图标除外，见 [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md)。
 
 ---
 

@@ -99,7 +99,7 @@ python3 tests/test_api.py
 python3 tests/test_bot.py
 ```
 
-Licence: [MIT](LICENSE).
+Licence: [MIT](LICENSE), except for the logo, poster and icon of the mod: [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md).
 
 ---
 
