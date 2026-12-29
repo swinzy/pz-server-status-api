@@ -42,6 +42,7 @@ For a public service, put a reverse proxy with HTTPS in front.
 | `offline_after_seconds` | The server counts as offline when `status.json` is older than this. `null`: 30 seconds, or 3 times the update interval if that is longer |
 | `show_status` | Public fields of `status.json`. Default: `players.count` and `players.max` |
 | `show_server` | Public fields of `server.json`. Default: none |
+| `hide_players` | Players to leave out of the list and the count: `"invisible"`, `"admins"` or both. Default: none, `[]`. See below |
 | `web_folder` | Folder with a website to serve on `/`, or `null` |
 | `allowed_origin` | Value of the `Access-Control-Allow-Origin` header, for a website on another address: that address, or `*` for all. `null`: not sent |
 
@@ -59,6 +60,16 @@ of a group makes everything in it public, also fields that later versions add:
 
 **`players` or `players.list` makes the position of every player public.** Name
 the fields you want instead, as above.
+
+### Hiding players
+
+- `["invisible"]` hides whoever is invisible at the moment, `["admins"]` everyone
+  whose role has admin powers: of the game's own roles, `observer`, `gm`,
+  `moderator` and `admin`.
+- `"admins"` needs version 0.2.0 of the mod. With an older one it hides all
+  players, because the files do not say who is an admin.
+- Other numbers can still give a hidden player away: `time.speed` depends on how
+  many players are online, and the in-game time can run on while the count is 0.
 
 ## Website
 

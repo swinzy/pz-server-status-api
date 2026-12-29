@@ -80,6 +80,30 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(reader_module.pick({"a": {"b": 1, "c": 2}}, ["a", "a.b"]), {"a": {"b": 1, "c": 2}})
         self.assertEqual(reader_module.pick({"ab": 1, "a": {"b": 2}}, ["a.b"]), {"a": {"b": 2}})
 
+    def test_hidden_players(self):
+        everyone = [{"username": "user", "admin": False, "invisible": False},
+                    {"username": "admin", "admin": True, "invisible": False},
+                    {"username": "ghost", "admin": True, "invisible": True},
+                    {"username": "made_invisible", "admin": False, "invisible": True}]
+        self.write(data={"players": {"count": 4, "max": 8, "list": everyone}})
+        for hide, names in [([], ["user", "admin", "ghost", "made_invisible"]), (["invisible"], ["user", "admin"]),
+                            (["admins"], ["user", "made_invisible"]), (["admins", "invisible"], ["user"])]:
+            with self.subTest(hide=hide):
+                self.configure(hide_players=hide, show_status=["players.count", "players.max", "players.list.username"])
+                self.assertEqual(self.reader.status()["data"]["players"], {
+                    "count": len(names), "max": 8, "list": [{"username": name} for name in names]})
+
+    def test_bad_hide_players(self):
+        for value in ["admins", ["admin"], [1], None]:
+            with self.subTest(value=value):
+                self.configure(hide_players=value)
+                self.assertRaisesRegex(ValueError, "hide_players", reader_module.load_config, self.config)
+
+    def test_hides_everyone_if_the_mod_does_not_say(self):
+        self.write()
+        self.configure(hide_players=["admins"])
+        self.assertEqual(self.reader.status()["data"], {"players": {"count": 0, "max": 8}})
+
     def test_weather_not_ready(self):
         self.write(data={"players": PLAYERS, "weather": None})
         self.configure(show_status=["weather.temperature"])

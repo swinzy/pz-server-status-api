@@ -21,6 +21,17 @@ local function sandboxOption(name)
     return getSandboxOptions():getOptionByName(MOD_ID .. "." .. name):getValue()
 end
 
+-- The names of the cheats that are on, from the game's own list of all cheats.
+local function activeCheats(player)
+    local types = getCheatTypes()
+    local names = {}
+    for i = 0, types:size() - 1 do
+        local cheat = types:get(i)
+        if player:isCheatSet(cheat) then names[#names + 1] = tostring(cheat) end
+    end
+    return Json.array(names)
+end
+
 local function describePlayer(player)
     local descriptor = player:getDescriptor()
     local role = player:getRole()
@@ -31,6 +42,8 @@ local function describePlayer(player)
         displayName = orNull(player:getDisplayName()),
         onlineId = player:getOnlineID(),
         role = orNull(role and role:getName()),
+        -- The game's own test. A server can rename its roles and add others.
+        admin = role ~= nil and role:hasAdminPower(),
         faction = orNull(faction and faction:getName()),
         forename = orNull(descriptor and descriptor:getForename()),
         surname = orNull(descriptor and descriptor:getSurname()),
@@ -47,6 +60,7 @@ local function describePlayer(player)
         inVehicle = player:getVehicle() ~= nil,
         godMode = player:isGodMod(),
         invisible = player:isInvisible(),
+        cheats = activeCheats(player),
     }
 end
 

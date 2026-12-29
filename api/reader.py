@@ -18,9 +18,13 @@ DEFAULTS = {
     "offline_after_seconds": None,
     "show_status": ["players.count", "players.max"],
     "show_server": [],
+    "hide_players": [],
     "web_folder": None,
     "allowed_origin": None,
 }
+
+# The values of hide_players, and the field of a player that each one looks at.
+HIDDEN_BY = {"invisible": "invisible", "admins": "admin"}
 
 
 def is_number(value):
@@ -48,6 +52,9 @@ def load_config(path):
     for key in ("show_status", "show_server"):
         if not isinstance(config[key], list) or not all(isinstance(path, str) and path for path in config[key]):
             raise ValueError(f"{key} must be a list of field names")
+    hide = config["hide_players"]
+    if not isinstance(hide, list) or not all(isinstance(kind, str) and kind in HIDDEN_BY for kind in hide):
+        raise ValueError(f"hide_players must be a list of: {', '.join(HIDDEN_BY)}")
     for key in ("web_folder", "allowed_origin"):
         if config[key] is not None and not isinstance(config[key], str):
             raise ValueError(f"{key} must be null or a string")
@@ -76,6 +83,17 @@ def pick(data, paths):
         if rests:
             result[key] = pick(value, rests)
     return result
+
+
+def without_hidden(data, hide):
+    """Leave out the players that hide_players names, also from the count."""
+    if not hide:
+        return data
+    players = data["players"]
+    # Without the field, as in files of an older mod, nobody can tell: hide.
+    shown = [player for player in players["list"]
+             if not any(player.get(HIDDEN_BY[kind], True) for kind in hide)]
+    return {**data, "players": {**players, "list": shown, "count": len(shown)}}
 
 
 class StatusReader:
@@ -152,7 +170,7 @@ class StatusReader:
         return {
             "online": online,
             "updatedAt": content["begin"] if content else None,
-            "data": pick(content["data"], config["show_status"]) if online else {},
+            "data": pick(without_hidden(content["data"], config["hide_players"]), config["show_status"]) if online else {},
         }
 
     def server(self):

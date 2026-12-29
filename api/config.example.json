@@ -5,6 +5,7 @@
     "offline_after_seconds": null,
     "show_status": ["players.count", "players.max"],
     "show_server": [],
+    "hide_players": [],
     "web_folder": "../web",
     "allowed_origin": null
 }

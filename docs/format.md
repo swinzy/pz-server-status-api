@@ -78,7 +78,8 @@ Each player:
 |---|---|
 | `username`, `displayName` | Account name, and the name shown in the game |
 | `onlineId` | Number of the player in this session |
-| `role` | Role on the server, such as `user` or `admin` |
+| `role` | Role on the server, such as `user` or `admin`. A server can rename its roles and add others |
+| `admin` | true if the role has admin powers such as invisibility or god mode, whatever its name. Of the game's own roles, these are `observer`, `gm`, `moderator` and `admin`. Since version 0.2.0 of the mod |
 | `faction` | Name of the faction, or null |
 | `forename`, `surname`, `female` | The character |
 | `x`, `y`, `z` | Position |
@@ -86,6 +87,10 @@ Each player:
 | `health` | 0 to 100 |
 | `infected`, `dead`, `asleep`, `inVehicle` | true or false |
 | `godMode`, `invisible` | true or false |
+| `cheats` | The game's names of all cheats that are on, such as `["GOD_MODE", "INVISIBLE", "NO_CLIP"]`; empty if none. Since version 0.2.0 of the mod |
+
+To hide admins or invisible players, leave them out of the list and count the
+rest: `players.count` includes everybody.
 
 There is no SteamID: the game hands it to mods as a floating point number,
 which changes its last digits. There is no ping either: the game never fills it
