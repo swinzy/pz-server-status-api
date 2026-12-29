@@ -36,3 +36,11 @@ official sequel or an official enhanced version of this mod.
 - Not fine: "Server Status API 2", "Server Status API Official", "Server Status API Definitive Edition".
 
 If in doubt, say in the first lines of your description that your mod is not made by the author of Server Status API.
+
+## Credits
+
+The website uses the font [Overpass](https://github.com/RedHatOfficial/Overpass) by Delve Withrington and Thomas Jockin
+of [Delve Fonts](http://www.delvefonts.com), made for [Red Hat](https://www.redhat.com). Thank you!
+
+Copyright 2016 Red Hat, Inc. The font is under the [SIL Open Font License 1.1](web/fonts/LICENSE.md). It is not part of
+the mod on the Workshop.

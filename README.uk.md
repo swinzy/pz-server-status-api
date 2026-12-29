@@ -101,6 +101,8 @@ python3 tests/test_bot.py
 
 Ліцензія: [MIT](LICENSE), крім логотипа, плаката та іконки мода: [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md).
 
+Сайт використовує відкритий шрифт [Overpass](https://github.com/RedHatOfficial/Overpass), створений Delve Withrington і Thomas Jockin для Red Hat, за ліцензією [SIL Open Font License 1.1](web/fonts/LICENSE.md). Дякуємо!
+
 ---
 
 - [Майстерня Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058)

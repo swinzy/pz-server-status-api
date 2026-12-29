@@ -101,6 +101,8 @@ python3 tests/test_bot.py
 
 Licence: [MIT](LICENSE), except for the logo, poster and icon of the mod: [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md).
 
+The website uses the open source font [Overpass](https://github.com/RedHatOfficial/Overpass) by Delve Withrington and Thomas Jockin, made for Red Hat, under the [SIL Open Font License 1.1](web/fonts/LICENSE.md). Thank you!
+
 ---
 
 - [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058)

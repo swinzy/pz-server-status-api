@@ -101,6 +101,8 @@ python3 tests/test_bot.py
 
 许可证：[MIT](LICENSE)，模组的 logo、海报和图标除外，见 [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md)。
 
+网站使用了开源字体 [Overpass](https://github.com/RedHatOfficial/Overpass)，由 Delve Withrington 和 Thomas Jockin 为 Red Hat 设计，许可证为 [SIL Open Font License 1.1](web/fonts/LICENSE.md)。谢谢！
+
 ---
 
 - [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3863465058)
